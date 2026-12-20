@@ -47,7 +47,7 @@
     will-change:transform;
     background:var(--bg);
   }
-  #home{ z-index:10; }
+  #home{ z-index:10; background:transparent; }
   #info{
     z-index:20;
     transform:translateX(100%);
@@ -75,25 +75,21 @@
     position:fixed;inset:0;z-index:-2;
     overflow:hidden;
   }
+  /* ФОТО БЕЗ ЗАТЕМНЕНИЯ */
   .bg-img{
-    position:absolute;inset:-8% -4%;
-    width:108%;height:116%;
-    background-size:cover;background-position:center;
-    filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) contrast(2.2) brightness(.32) blur(.4px);
-    transform:translate3d(0,var(--par,0px),0) scale(1.08);
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    background-size:cover;
+    background-position:65% center;
+    background-repeat:no-repeat;
+    filter:none;
+    transform:translate3d(0,var(--par,0px),0) scale(1.02);
     will-change:transform;
     transition:transform .1s linear;
-    image-rendering:pixelated;
-    animation:bgBreathe 8s ease-in-out infinite;
   }
-  @keyframes bgBreathe{
-    0%,100%{filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) contrast(2.2) brightness(.32) blur(.4px);}
-    50%{filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) contrast(3.2) brightness(.22) blur(1.2px);}
-  }
+  /* затемнение полностью убрано */
   .bg-veil{
-    position:absolute;inset:0;
-    background:
-      linear-gradient(180deg, rgba(20,2,2,.55) 0%, rgba(10,2,2,.75) 55%, #0a0202 100%);
+    display:none;
   }
 
   .glitch{
@@ -241,15 +237,16 @@
   .v-row{
     font-family:'JetBrains Mono',monospace;
     font-weight:800;
-    line-height:.82;
-    letter-spacing:-.055em;
-    font-size:clamp(52px,16vw,104px);
+    line-height:.85;
+    letter-spacing:-.04em;
+    font-size:clamp(38px,11vw,72px);
     color:var(--fg);
     text-transform:uppercase;
     text-shadow:
       2px 0 0 rgba(255,80,80,.35),
       -2px 0 0 rgba(0,0,0,.95),
-      0 0 18px rgba(138,15,15,.6);
+      0 0 18px rgba(138,15,15,.6),
+      0 2px 12px rgba(0,0,0,.85);
     position:relative;
     display:block;
     margin:0;padding:0;
@@ -282,6 +279,7 @@
     transition:transform .45s var(--ease), opacity .45s var(--ease);
     will-change:transform, opacity;
     white-space:nowrap;
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.9));
   }
   .v-row .word .ch{
     display:inline-block;
@@ -361,29 +359,20 @@
     overflow:hidden;
     pointer-events:none;
   }
+  /* ФОН ИНФО БЕЗ ЗАТЕМНЕНИЯ */
   .info-bg-img{
-    position:absolute;inset:-8% -4%;
-    width:108%;height:116%;
-    background-size:cover;background-position:center;
-    filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3) contrast(2.4) brightness(.22) blur(1px);
-    image-rendering:pixelated;
-    opacity:.55;
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    background-size:cover;
+    background-position:center;
+    filter:none;
+    opacity:1;
   }
   .info-bg-veil{
-    position:absolute;inset:0;
-    background:
-      radial-gradient(120% 80% at 50% 30%, rgba(20,2,2,.6), rgba(10,2,2,.96) 80%);
+    display:none;
   }
   .info-bg-glow{
-    position:absolute;left:50%;top:40%;width:60vw;height:60vw;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle, rgba(138,15,15,.45) 0%, transparent 70%);
-    filter:blur(20px);
-    animation:eyePulse 5s steps(6) infinite;
-  }
-  @keyframes eyePulse{
-    0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1);}
-    50%{opacity:1;transform:translate(-50%,-50%) scale(1.12);}
+    display:none;
   }
 
   .profile-card{
@@ -418,7 +407,7 @@
   .avatar-ring img{
     width:100%;height:100%;
     object-fit:cover;
-    filter:grayscale(1) contrast(1.4) brightness(.95);
+    filter:none;
     display:block;
   }
   .avatar-ring .avatar-fallback{
@@ -498,7 +487,6 @@
     stroke-linejoin:round;
   }
 
-  /* ===== ШРИФТ ЗНАЧЕНИЙ ФАКТОВ: IBM Plex Mono ===== */
   .fact-value{
     font-family:'IBM Plex Mono',monospace;
     font-weight:600;
@@ -517,13 +505,11 @@
     display:inline-block;
     transition:color .2s linear, opacity .2s linear;
   }
-  /* арабский глитч — терминальный Share Tech Mono */
   .fact-value .ch.hack{
     color:rgba(138,15,15,.85);
     font-family:'Share Tech Mono',monospace;
     text-shadow:0 0 10px rgba(138,15,15,.6);
   }
-  /* красная расшифровка — тоже IBM Plex Mono */
   .fact-value .label{
     font-family:'IBM Plex Mono',monospace;
     font-weight:600;
@@ -548,7 +534,7 @@
   }
 
   @media (max-height:640px){
-    .v-row{font-size:clamp(42px,13vw,76px);}
+    .v-row{font-size:clamp(32px,9.5vw,56px);}
   }
 </style>
 </head>
@@ -684,23 +670,15 @@
 <script>
 /* ============================================================
    ЛЕГКО ЗАМЕНИТЬ: ССЫЛКИ НА КНОПКИ
-   ------------------------------------------------
-   anon    → строка "ANON"     (буква A)
-   private → строка "PRIVATE"  (буква O)
-   me      → строка "ADAPTER"  (буква A)
-   info    → открывает экран info (ссылку менять не нужно)
    ============================================================ */
 const LINKS = {
-  anon:    "https://t.me/",   // ← ссылка для ANON
-  private: "https://t.me/",   // ← ссылка для PRIVATE
-  me:      "https://t.me/"    // ← ссылка для ADAPTER
+  anon:    "https://t.me/",
+  private: "https://t.me/",
+  me:      "https://t.me/"
 };
 
 /* ============================================================
    ЛЕГКО ЗАМЕНИТЬ: ФОТО
-   ------------------------------------------------
-   Положи файлы рядом с index.html и пути оставь как есть:
-   bg.jpg, info-bg.jpg, avatar.jpg
    ============================================================ */
 const PHOTOS = {
   bg:     "bg.jpg",
@@ -1050,7 +1028,7 @@ function startGlobalCycle(){
 }
 
 /* ============================================================
-   ТАП ПО СТРОКЕ + АНИМАЦИЯ НАЖАТИЯ (главная)
+   ТАП ПО СТРОКЕ + АНИМАЦИЯ НАЖАТИЯ
    ============================================================ */
 function bindRowActions(){
   document.querySelectorAll(".v-row.action").forEach(row => {
@@ -1080,8 +1058,7 @@ function bindRowActions(){
 }
 
 /* ============================================================
-   ТАП ПО ФАКТУ В INFO:
-   глитч арабскими → красная расшифровка → возврат
+   ТАП ПО ФАКТУ В INFO
    ============================================================ */
 function bindFactGlitch(){
   document.querySelectorAll(".fact-row").forEach(row => {
